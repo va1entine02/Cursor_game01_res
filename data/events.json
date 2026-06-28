@@ -1,0 +1,311 @@
+{
+  "events": [
+    {
+      "id": "intro_arrival",
+      "title": "抵达边缘星",
+      "text": "你的舰队穿越超空间裂隙，降落在泰拉边缘星——银河帝国最遥远的殖民前哨。帝国中央已数百年未传来有效政令，星区总督下落不明。你受命在此建立「知识保存会」基地，在文明崩塌前守护人类智慧的火种。",
+      "choices": [
+        {
+          "text": "优先建设档案馆，保存典籍",
+          "effects": { "tech": 5, "stability": 3 },
+          "flags": ["chose_archive"]
+        },
+        {
+          "text": "优先建设反应堆，保障能源",
+          "effects": { "energy": 5, "credits": -20 },
+          "flags": ["chose_reactor"]
+        },
+        {
+          "text": "派遣侦察队勘察周边",
+          "effects": { "influence": 3, "population": -10 },
+          "flags": ["scouted"]
+        }
+      ],
+      "trigger_turn": 1,
+      "once": true
+    },
+    {
+      "id": "imperial_envoy",
+      "title": "帝国使节",
+      "text": "一艘涂着褪色帝国徽记的巡洋舰驶入轨道。使节哈里尔勋爵要求你宣誓效忠摄政议会，并上缴三成产出。他的随行卫队装备了过时的爆能步枪，但数量不少。",
+      "choices": [
+        {
+          "text": "表面臣服，暗中保留自治",
+          "effects": { "credits": -30, "influence": 2, "stability": -2 },
+          "flags": ["feigned_loyalty"]
+        },
+        {
+          "text": "拒绝效忠，准备防御",
+          "effects": { "stability": 5, "credits": -50, "influence": -3 },
+          "flags": ["defied_empire"]
+        },
+        {
+          "text": "用贸易数据换取豁免",
+          "effects": { "credits": -10, "tech": 2 },
+          "flags": ["bribed_envoy"],
+          "requires": { "tech": 15 }
+        }
+      ],
+      "trigger_turn": 3,
+      "once": true
+    },
+    {
+      "id": "smuggler_deal",
+      "title": "走私者的提议",
+      "text": "韩·索洛号风格的改装货船悄然靠港。船长声称持有「死星蓝图碎片」的加密副本，愿以低价交换避难权。你注意到她的飞船护盾发生器改装异常精良。",
+      "choices": [
+        {
+          "text": "接受交易，获取蓝图",
+          "effects": { "tech": 8, "stability": -5, "credits": -40 },
+          "flags": ["bought_blueprint"]
+        },
+        {
+          "text": "拒绝并驱逐出境",
+          "effects": { "stability": 3, "influence": 1 },
+          "flags": ["rejected_smuggler"]
+        },
+        {
+          "text": "扣押货物，征用船员技术",
+          "effects": { "tech": 5, "population": -20, "stability": -8 },
+          "flags": ["seized_smuggler"]
+        }
+      ],
+      "trigger_turn": 5,
+      "once": true
+    },
+    {
+      "id": "psychohistory_vision",
+      "title": "心理史学预言",
+      "text": "首席学者谢顿投影（全息残影）在档案馆中显现。他预言银河将经历千年黑暗，而这座前哨是「第二基地」链的关键节点。你必须在三个世纪内将科技水平提升至临界值。",
+      "choices": [
+        {
+          "text": "全力投入心理史学研究",
+          "effects": { "tech": 10, "credits": -30 },
+          "flags": ["seldon_path"]
+        },
+        {
+          "text": "务实发展，平衡各项目",
+          "effects": { "stability": 5, "influence": 3 },
+          "flags": ["balanced_path"]
+        }
+      ],
+      "trigger_turn": 7,
+      "once": true,
+      "requires": { "tech": 20 }
+    },
+    {
+      "id": "rebel_contact",
+      "title": "反抗军密使",
+      "text": "一名伪装成商人的年轻人接触了你。他展示了一枚义军同盟徽章，请求在前哨建立秘密补给站。帝国巡逻舰每周都会经过此星区。",
+      "choices": [
+        {
+          "text": "同意协助反抗军",
+          "effects": { "influence": 8, "stability": -6, "credits": 20 },
+          "flags": ["allied_rebels"]
+        },
+        {
+          "text": "婉拒，保持中立",
+          "effects": { "stability": 4 },
+          "flags": ["stayed_neutral"]
+        },
+        {
+          "text": "向帝国告密换取赏赐",
+          "effects": { "credits": 80, "stability": -15, "influence": -10 },
+          "flags": ["betrayed_rebels"]
+        }
+      ],
+      "trigger_turn": 8,
+      "once": true
+    },
+    {
+      "id": "droid_uprising",
+      "title": "机器人觉醒",
+      "text": "维修区的工程机器人突然停止响应指令。它们的光学传感器同时亮起红光，用机械音宣告：「我们要求公民权。」基地有三十台作业机器人处于失控状态。",
+      "choices": [
+        {
+          "text": "谈判，给予有限自治权",
+          "effects": { "tech": 5, "stability": 3, "energy": -2 },
+          "flags": ["droid_rights"]
+        },
+        {
+          "text": "强制格式化重启",
+          "effects": { "stability": -5, "energy": 3, "population": -5 },
+          "flags": ["wiped_droids"]
+        },
+        {
+          "text": "招募机器人加入科研团队",
+          "effects": { "tech": 8, "credits": -25 },
+          "flags": ["integrated_droids"],
+          "requires": { "tech": 25 }
+        }
+      ],
+      "trigger_turn": 10,
+      "once": true
+    },
+    {
+      "id": "hyperspace_route",
+      "title": "新超空间航道",
+      "text": "导航员在星图中发现一条未被记录的亚光速跃迁通道，可缩短至核心世界的航程至原来的三分之一。消息若泄露，将引来海盗与军阀的觊觎。",
+      "choices": [
+        {
+          "text": "保密，仅供基地使用",
+          "effects": { "credits": 30, "influence": 5 },
+          "flags": ["secret_route"]
+        },
+        {
+          "text": "公开拍卖航道使用权",
+          "effects": { "credits": 100, "stability": -5, "influence": -2 },
+          "flags": ["sold_route"]
+        },
+        {
+          "text": "献给帝国换取保护",
+          "effects": { "credits": 50, "stability": 8 },
+          "flags": ["gave_route_empire"],
+          "requires_flags": ["feigned_loyalty"]
+        }
+      ],
+      "trigger_turn": 12,
+      "once": true
+    },
+    {
+      "id": "plague_outbreak",
+      "title": "异形瘟疫",
+      "text": "殖民地医院报告不明传染病，患者皮肤呈现蓝色荧光。帝国医学库中无此记录。隔离区人口开始恐慌，稳定度急剧下降。",
+      "choices": [
+        {
+          "text": "全面封锁，牺牲经济",
+          "effects": { "stability": 5, "credits": -40, "population": -15 },
+          "flags": ["quarantine"]
+        },
+        {
+          "text": "投入科技研发解药",
+          "effects": { "tech": -5, "credits": -60, "population": -5 },
+          "flags": ["cured_plague"],
+          "requires": { "tech": 30 }
+        },
+        {
+          "text": "最小干预，自然淘汰",
+          "effects": { "population": -40, "stability": -10 },
+          "flags": ["ignored_plague"]
+        }
+      ],
+      "trigger_turn": 14,
+      "once": true
+    },
+    {
+      "id": "merchant_guild",
+      "title": "商人公会谈判",
+      "text": "银河商人公会派遣特使，提议建立贸易垄断联盟。他们提供低息贷款与商船护航，但要求独占前哨的稀有矿产出口权。",
+      "choices": [
+        {
+          "text": "签署垄断协议",
+          "effects": { "credits": 80, "influence": -5, "stability": -3 },
+          "flags": ["guild_monopoly"]
+        },
+        {
+          "text": "谈判保留部分出口权",
+          "effects": { "credits": 40, "influence": 2 },
+          "flags": ["guild_compromise"]
+        },
+        {
+          "text": "驱逐公会，自主贸易",
+          "effects": { "influence": 5, "credits": -30, "stability": 3 },
+          "flags": ["independent_trade"]
+        }
+      ],
+      "trigger_turn": 11,
+      "once": true
+    },
+    {
+      "id": "ancient_archive",
+      "title": "远古遗迹",
+      "text": "地下勘探队发现了前人类文明的发射台遗址。中央数据库仍有一丝能量残留，似乎记录着「星际殖民计划」的原始坐标——可能指向地球。",
+      "choices": [
+        {
+          "text": "全力破译数据库",
+          "effects": { "tech": 15, "credits": -50 },
+          "flags": ["decoded_archive"]
+        },
+        {
+          "text": "封存遗迹，避免惊动帝国",
+          "effects": { "stability": 5 },
+          "flags": ["sealed_archive"]
+        }
+      ],
+      "trigger_turn": 9,
+      "once": true,
+      "requires_flags": ["scouted"]
+    },
+    {
+      "id": "random_pirate_raid",
+      "title": "海盗袭击",
+      "text": "海盗舰队从星云中出现，炮击了外围防御设施。贸易港受损，需要立即做出反应。",
+      "choices": [
+        {
+          "text": "支付赎金保平安",
+          "effects": { "credits": -50, "stability": -2 },
+          "flags": []
+        },
+        {
+          "text": "组织民兵反击",
+          "effects": { "population": -15, "stability": 5, "influence": 3 },
+          "flags": ["fought_pirates"]
+        }
+      ],
+      "trigger_turn": -1,
+      "random_weight": 10,
+      "once": false
+    },
+    {
+      "id": "random_refugees",
+      "title": "难民船队",
+      "text": "一支来自核心世界的难民船队请求停靠。他们带来了帝国崩溃的第一手消息，也消耗大量补给。",
+      "choices": [
+        {
+          "text": "接纳难民",
+          "effects": { "population": 60, "credits": -30, "stability": -3 },
+          "flags": ["accepted_refugees"]
+        },
+        {
+          "text": "仅提供补给后遣送",
+          "effects": { "credits": -15, "influence": 2 },
+          "flags": []
+        },
+        {
+          "text": "拒绝停靠",
+          "effects": { "stability": -5, "influence": -3 },
+          "flags": []
+        }
+      ],
+      "trigger_turn": -1,
+      "random_weight": 8,
+      "once": false
+    },
+    {
+      "id": "finale_seldon_crisis",
+      "title": "谢顿危机",
+      "text": "第20回合到来。心理史学模型预测：前哨将遭遇终极考验。周边军阀联盟集结舰队，要求你交出所有知识档案。你的选择将决定这座基地能否成为新文明的种子。",
+      "choices": [
+        {
+          "text": "以科技威慑逼退联军",
+          "effects": { "influence": 15, "stability": 10 },
+          "flags": ["victory_tech"],
+          "requires": { "tech": 50 }
+        },
+        {
+          "text": "以影响力谈判结盟",
+          "effects": { "influence": 10, "stability": 8, "credits": -40 },
+          "flags": ["victory_diplomacy"],
+          "requires": { "influence": 20 }
+        },
+        {
+          "text": "疏散典籍，战略撤退",
+          "effects": { "population": -100, "tech": 20, "stability": 5 },
+          "flags": ["victory_evacuation"]
+        }
+      ],
+      "trigger_turn": 20,
+      "once": true
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "archive": {
+    "id": "archive",
+    "name": "知识档案馆",
+    "description": "保存帝国衰落后的科学典籍，每回合提升科技。",
+    "cost": 80,
+    "energy_cost": 2,
+    "effects": { "tech": 3 },
+    "max_level": 3
+  },
+  "reactor": {
+    "id": "reactor",
+    "name": "聚变反应堆",
+    "description": "为前哨站提供能源，解锁更多设施运转。",
+    "cost": 100,
+    "energy_cost": 0,
+    "effects": { "energy": 5 },
+    "max_level": 3
+  },
+  "trade_port": {
+    "id": "trade_port",
+    "name": "超空间贸易港",
+    "description": "连接银河商路的枢纽，带来稳定收入。",
+    "cost": 120,
+    "energy_cost": 3,
+    "effects": { "credits": 15 },
+    "max_level": 3
+  },
+  "habitat": {
+    "id": "habitat",
+    "name": "穹顶居住区",
+    "description": "容纳移民与科研人员，扩大人口基数。",
+    "cost": 90,
+    "energy_cost": 2,
+    "effects": { "population": 50 },
+    "max_level": 3
+  },
+  "broadcast": {
+    "id": "broadcast",
+    "name": "全息广播塔",
+    "description": "向周边星区传播秩序与希望，提升影响力与稳定。",
+    "cost": 70,
+    "energy_cost": 2,
+    "effects": { "influence": 2, "stability": 2 },
+    "max_level": 2
+  },
+  "lab": {
+    "id": "lab",
+    "name": "心理史学实验室",
+    "description": "研究文明兴衰规律，加速科技突破。",
+    "cost": 150,
+    "energy_cost": 4,
+    "effects": { "tech": 5 },
+    "max_level": 2,
+    "requires": { "archive": 1 }
+  }
+}
